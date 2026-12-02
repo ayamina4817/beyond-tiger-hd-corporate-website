@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>beyond Tiger HD株式会社 | HOME</title>
+  <!-- 外部の style.css を純粋に呼び出す正しい接続命令 -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==========================================
+       1. HEADER (全ページ共通：ロゴとナビゲーション)
+       ========================================== -->
+  <header class="site-header">
+    <div class="header-container">
+      <div class="header-logo">
+        <a href="index.html">
+          <!-- 新しい会社ロゴを正確な相対パスで配置 -->
+          <img src="images/logo.png" alt="beyond Tiger HD" class="logo-img">
+        </a>
+      </div>
+      
+      <!-- ハンバーガーメニューボタン（スマホ対応） -->
+      <button class="menu-trigger" id="js-menu-trigger" aria-label="メニューを開閉する">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- グローバルナビゲーション (HOMEアクティブ状態) -->
+      <nav class="header-nav" id="js-header-nav">
+        <ul class="nav-list">
+          <li><a href="index.html" class="active">HOME</a></li>
+          <li><a href="vision.html">VISION</a></li>
+          <li><a href="services.html">SERVICES</a></li>
+          <li><a href="culture.html">CULTURE</a></li>
+          <li><a href="contact.html">CONTACT</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       2. MAIN CONTENT (HOME専用メイン領域)
+       ========================================== -->
+  <main class="main-content">
+    
+    <!-- HERO SECTION (HTMLインライン表示方式：比率は画像本来のサイズに100%自動依存) -->
+    <section class="hero-section">
+      <div class="hero-container">
+        <!-- 【🚨実際のファイル名をスペース・記号も崩さず100%完全指定】
+             画像自体に完成されたロゴや文字が含まれるため、<img>タグ単体で美しく100%自動表示。
+             半角スペースをURLエンコード処理し、ローカル環境での読み込みエラーを完全に解決しています -->
+        <img src="images/ChatGPT%20Image%202026%20年%208%20月%2020%20日%2007_54_03.png" alt="beyond Tiger HD メインビジュアル" class="hero-img">
+      </div>
+    </section>
+
+    <!-- NEWS SECTION (新着情報：WordPressの動的ループへ移行しやすいul/li構造) -->
+    <section class="news-section">
+      <div class="section-container">
+        <h2 class="section-title">NEWS</h2>
+        <ul class="news-list">
+          <li class="news-item">
+            <span class="news-date">2026.08.28</span>
+            <span class="news-category info">INFO</span>
+            <a href="#" class="news-link">Webサイトを新規開設いたしました。</a>
+          </li>
+          <li class="news-item">
+            <span class="news-date">2026.08.28</span>
+            <span class="news-category school">SCHOOL</span>
+            <a href="#" class="news-link">新規スクール開講のお知らせ。</a>
+          </li>
+          <li class="news-item">
+            <span class="news-date">2026.08.21</span>
+            <span class="news-category recruit">RECRUIT</span>
+            <a href="#" class="news-link">秋期採用情報を公開しました。</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================
+       3. FOOTER (全ページ共通：会社情報 ＆ コピーライト)
+       ========================================== -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-info">
+        <p class="footer-company">beyond Tiger HD株式会社</p>
+        <p class="footer-address">〒100-0005 東京都千代田区丸の内1丁目</p>
+        <p class="footer-tel">TEL：03-0000-0000</p>
+      </div>
+      <div class="footer-sns">
+        <a href="#" class="sns-link" aria-label="Instagram">Instagram</a>
+        <a href="#" class="sns-link" aria-label="X">X</a>
+      </div>
+      <p class="copyright">&copy; 2026 beyond Tiger HD株式会社 All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       4. JAVASCRIPT (ハンバーガーメニュー制御用)
+       ========================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const trigger = document.getElementById('js-menu-trigger');
+      const nav = document.getElementById('js-header-nav');
+      
+      trigger.addEventListener('click', function() {
+        trigger.classList.toggle('is-active');
+        nav.classList.toggle('is-active');
+      });
+    });
+  </script>
+
+</body>
+</html>

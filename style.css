@@ -1,0 +1,1273 @@
+/*
+Theme Name: beyond Tiger HD
+*/
+@charset "UTF-8";
+
+/* ==========================================================================
+   1. RESET & BASE STYLES (共通リセット ＆ 基本フォント・白基調設計)
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #333333;
+  background-color: #ffffff; /* 白を基調とした洗練された背景 */
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s ease, opacity 0.3s ease, border-color 0.3s ease;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ==========================================================================
+   2. HEADER (全ページ共通：洗練された半透明ヘッダー)
+   ========================================================================== */
+.site-header {
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px); /* すりガラス効果で文字の視認性と重なりを両立 */
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid #f2f2f2;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-logo a {
+  display: flex;
+  align-items: center;
+}
+
+.header-logo a:hover {
+  opacity: 0.7;
+}
+
+.logo-img {
+  display: block;
+  width: auto;
+  height: 40px; /* ヘッダー内に最も美しく収まるサイズ */
+  object-fit: contain;
+}
+
+.nav-list {
+  display: flex;
+  gap: 35px;
+}
+
+.nav-list a {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em; /* カーニングを広げてスマートな印象に */
+  color: #666666;
+  position: relative;
+  padding: 6px 0;
+  display: inline-block;
+}
+
+/* ホバー時およびアクティブ状態（現在地）のゴールドアクセント */
+.nav-list a:hover,
+.nav-list a.active {
+  color: #bc9c5d;
+}
+
+.nav-list a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: #bc9c5d;
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.nav-list a.active::after,
+.nav-list a:hover::after {
+  transform: scaleX(1); /* 下線が滑らかに点灯するエフェクト */
+}
+
+/* スマホ用ハンバーガーボタン */
+.menu-trigger {
+  display: none;
+  background: none;
+  border: none;
+  width: 28px;
+  height: 20px;
+  position: relative;
+  cursor: pointer;
+  z-index: 200;
+}
+
+.menu-trigger span {
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 1.5px;
+  background-color: #333333;
+  left: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease, top 0.3s ease;
+}
+
+.menu-trigger span:nth-child(1) { top: 0; }
+.menu-trigger span:nth-child(2) { top: 9px; }
+.menu-trigger span:nth-child(3) { top: 18px; }
+
+.menu-trigger.is-active span:nth-child(1) { top: 9px; transform: rotate(45deg); }
+.menu-trigger.is-active span:nth-child(2) { opacity: 0; }
+.menu-trigger.is-active span:nth-child(3) { top: 9px; transform: rotate(-45deg); }
+
+/* ==========================================================================
+   3. HERO SECTION (HOME専用：HTMLインライン表示による完全自動縦横比追従設計)
+   ========================================================================== */
+.hero-section {
+  width: 100%;
+  height: auto;
+  background-color: #ffffff;
+}
+
+.hero-container {
+  width: 100%;
+  height: auto;
+}
+
+/* 
+   画像をHTMLインラインの<img>タグとして直接表示し、
+   ブラウザ標準のレイアウトエンジンが画像ファイル自身の縦横比を100%自動取得して高さを生成。
+   PC・タブレット・スマホを問わず、画像全体が絶対に1ピクセルも欠けず、上下の不自然な隙間も作らず完全表示。
+*/
+.hero-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ==========================================================================
+   4. NEWS SECTION (文字を主役にした洗練されたリスト表示)
+   ========================================================================== */
+.news-section {
+  width: 100%;
+  padding: 120px 25px; /* HERO画像の世界観を邪魔しない、圧倒的で贅沢な余白 */
+}
+
+.section-container {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.18em; /* 見出し文字の空間を広げて知性を演出 */
+  color: #111111;
+  margin-bottom: 50px;
+  position: relative;
+  padding-bottom: 15px;
+}
+
+/* ゴールドの繊細なアンダーアクセントライン */
+.section-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 40px;
+  height: 1.5px;
+  background-color: #bc9c5d;
+}
+
+.news-list {
+  border-top: 1px solid #f0f0f0;
+}
+
+.news-item {
+  padding: 24px 0;
+  border-bottom: 1px solid #f0f0f0;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  font-size: 15px;
+}
+
+.news-date {
+  color: #888888;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  min-width: 100px;
+}
+
+.news-category {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #ffffff;
+  padding: 4px 14px;
+  border-radius: 1px;
+  min-width: 90px;
+  text-align: center;
+}
+
+.news-category.info { background-color: #222222; }
+.news-category.school { background-color: #bc9c5d; }
+.news-category.recruit { background-color: #777777; }
+
+.news-link {
+  color: #444444;
+  font-weight: 500;
+  flex: 1;
+  letter-spacing: 0.02em;
+}
+
+.news-link:hover {
+  color: #bc9c5d;
+}
+
+/* ==========================================================================
+   5. FOOTER (全ページ共通：シンプルで上品なフッター)
+   ========================================================================== */
+.site-footer {
+  width: 100%;
+  background-color: #ffffff;
+  border-top: 1px solid #f2f2f2;
+  padding: 70px 25px;
+}
+
+.footer-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.footer-info {
+  margin-bottom: 30px;
+  font-size: 13.5px;
+  color: #666666;
+  line-height: 2;
+}
+
+.footer-company {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111111;
+  margin-bottom: 12px;
+  letter-spacing: 0.08em;
+}
+
+.footer-sns {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-bottom: 35px;
+}
+
+.sns-link {
+  font-size: 13px;
+  color: #777777;
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+}
+
+.sns-link:hover {
+  color: #bc9c5d;
+  border-bottom: 1px solid #bc9c5d;
+}
+
+.copyright {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #aaaaaa;
+}
+
+/* ==========================================================================
+   6. RESPONSIVE MEDIA QUERIES (スマートフォン対応・最適化)
+   ========================================================================== */
+@media (max-width: 1023px) {
+  .header-container { padding: 15px 20px; }
+  .nav-list { gap: 20px; }
+}
+
+@media (max-width: 767px) {
+  .menu-trigger {
+    display: block;
+  }
+
+  .header-nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 75%;
+    height: 100vh;
+    background-color: rgba(255, 255, 255, 0.99);
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.03);
+    padding: 100px 30px;
+    transition: right 0.3s ease;
+    z-index: 150;
+  }
+
+  .header-nav.is-active {
+    right: 0;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .nav-list a {
+    font-size: 16px;
+    width: 100%;
+    display: block;
+    padding: 8px 0;
+    border-bottom: 1px solid #fafafa;
+  }
+  
+  .nav-list a::after {
+    display: none;
+  }
+
+  .news-section {
+    padding: 70px 20px;
+  }
+
+  .section-title {
+    font-size: 22px;
+    margin-bottom: 35px;
+  }
+
+  .news-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 20px 0;
+  }
+  
+  .news-date {
+    min-width: auto;
+  }
+}
+
+/* ==========================================================================
+   7. VISION SECTION (VISIONページ専用：文字主役・洗練された余白設計)
+   ========================================================================== */
+.vision-section {
+  width: 100%;
+  background-color: #ffffff;
+  padding: 140px 25px; /* 上下に贅沢なホワイトスペースを固定 */
+}
+
+.vision-container {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* タイトルブロックのスタイリング */
+.vision-header-block {
+  margin-bottom: 90px; /* 次のメインコピーへの心地よい距離 */
+}
+
+.vision-sub-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.25em; /* 非常に広い横幅でインテリジェンスを演出 */
+  color: #bc9c5d; /* 企業ゴールド */
+  display: block;
+  margin-bottom: 12px;
+}
+
+.vision-main-title {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: #111111;
+}
+
+/* 核心メッセージ「可能性を超えていけ。」の圧倒的スタイリング（画像不使用） */
+.vision-core-message {
+  padding: 80px 0; /* 上下の圧倒的な空白で言葉を孤立させ、視線を釘付けに */
+  margin-bottom: 90px;
+  position: relative;
+}
+
+/* メッセージを挟む、主張しない極細の境界線 */
+.vision-core-message::before,
+.vision-core-message::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 40px;
+  height: 1px;
+  background-color: #eaeaea;
+}
+.vision-core-message::before { top: 0; transform: translateX(-50%); }
+.vision-core-message::after { bottom: 0; transform: translateX(-50%); }
+
+.vision-highlight-text {
+  font-size: 46px; /* スライド7Pの魂をWebへ爆発させる最大級のサイズ */
+  font-weight: 700;
+  letter-spacing: 0.22em; /* 文字と文字の空間を限界まで広げ、言葉の重みを演出 */
+  color: #111111;
+  line-height: 1.5;
+  text-indent: 0.22em; /* 均等中央配置のための文法補正 */
+}
+
+/* 文章ブロックのスタイリング */
+.vision-body-block {
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: left; /* 長文は左揃えにすることで読者の知性に訴えかける */
+}
+
+.vision-message-japanese {
+  font-size: 15.5px;
+  color: #333333;
+  line-height: 2.2; /* 圧倒的に広い行間で、文字そのものを美しく見せる */
+  margin-bottom: 50px;
+  letter-spacing: 0.05em;
+}
+
+.vision-message-japanese p {
+  margin-bottom: 30px;
+}
+
+.vision-message-japanese p:last-child {
+  margin-bottom: 0;
+}
+
+/* 英語の補足テキスト */
+.vision-message-english {
+  font-size: 13px;
+  font-weight: 400;
+  color: #bc9c5d; /* ゴールドを極細の英文に適用して上品さを極める */
+  line-height: 2;
+  letter-spacing: 0.1em;
+  border-top: 1px solid #f5f5f5;
+  padding-top: 40px;
+}
+
+.vision-message-english p {
+  margin-bottom: 15px;
+}
+
+.vision-message-english p:last-child {
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   VISION専用：レスポンスメディアクエリ（スマホ画面での文字崩れ防止）
+   -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .vision-section {
+    padding: 80px 20px; /* スマホ画面に合わせて余白を心地よく縮小 */
+  }
+  
+  .vision-header-block {
+    margin-bottom: 50px;
+  }
+  
+  .vision-core-message {
+    padding: 50px 0;
+    margin-bottom: 60px;
+  }
+  
+  .vision-highlight-text {
+    font-size: 26px; /* スマホの画面幅から文字が絶対にはみ出さない安全サイズ */
+    letter-spacing: 0.15em;
+    text-indent: 0.15em;
+  }
+  
+  .vision-message-japanese {
+    font-size: 14px;
+    line-height: 2;
+  }
+}
+
+/* ==========================================================================
+   8. SERVICES BRAND SECTION (SERVICESページ専用：縦型タイポグラフィ＆余白設計)
+   ========================================================================== */
+.services-brand-section {
+  width: 100%;
+  background-color: #ffffff;
+  padding: 140px 25px; /* VISIONページとミリ単位で統一された静寂の余白 */
+}
+
+.services-brand-container {
+  max-width: 850px; /* VISIONの最大幅と美しく合致させることでサイト内の一体感を死守 */
+  margin: 0 auto;
+}
+
+/* ページタイトル：ミニマルキャプション */
+.services-brand-header {
+  text-align: center;
+  margin-bottom: 120px; /* 最初のサービス項目への圧倒的に洗練された余白距離 */
+}
+
+.services-brand-sub {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.25em; /* 広いカーニングで高潔な印象を演出 */
+  color: #bc9c5d; /* 企業ゴールド */
+  display: block;
+  margin-bottom: 12px;
+}
+
+.services-brand-title {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: #111111;
+}
+
+/* 縦型レイアウトのリスト全体のコンテナ */
+.services-brand-list {
+  width: 100%;
+}
+
+/* 各サービスブロック（箱を廃し、余白そのものをデザインとして扱う） */
+.services-brand-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 80px 0; /* 上下の贅沢な空白で言葉を際立たせる */
+  border-bottom: 1px solid #f7f7f7; /* 次の項目への微細な境界線 */
+}
+
+.services-brand-item:last-child {
+  border-bottom: none; /* 最後の項目の下線は美しく消去 */
+}
+
+/* メタエリア（巨大数字 ＆ タイトルグループ） */
+.services-brand-meta {
+  display: flex;
+  align-items: flex-start;
+  gap: 25px;
+  flex: 0 0 45%; /* 左側の幅を適度に固定 */
+}
+
+/* 巨大で知的なゴールドナンバリング */
+.services-brand-num {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 54px;
+  font-weight: 200; /* 極限まで細くすることで圧倒的な高級感を引き出す */
+  color: #bc9c5d;
+  line-height: 0.8;
+}
+
+.services-brand-strings {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* 小さめの英語タイトル */
+.services-brand-en {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: #999999;
+}
+
+/* 大きく印象的な日本語タイトル */
+.services-brand-jp {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #111111;
+  line-height: 1.3;
+}
+
+/* 右側の説明文章ボックス */
+.services-brand-desc-box {
+  flex: 0 0 52%; /* 右側の文章幅を美しく均整化 */
+  padding-top: 12px; /* 数字の高さの頂点と美しく視線を合わせる微調整 */
+}
+
+/* 読みやすさを追求した本文 */
+.services-brand-description {
+  font-size: 15px;
+  color: #444444;
+  line-height: 2.2; /* VISIONページと全く同じ、言葉が主役となる広い行間 */
+  letter-spacing: 0.04em;
+}
+
+/* --------------------------------------------------------------------------
+   NEW SERVICES専用：レスポンスメディアクエリ（スマホ画面での完全最適化）
+   -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .services-brand-section {
+    padding: 80px 20px; /* スマホ画面の横幅に合わせて余白を心地よく縮小 */
+  }
+  
+  .services-brand-header {
+    margin-bottom: 60px;
+  }
+
+  .services-brand-item {
+    flex-direction: column; /* スマホでは完全に縦1列に並び替えて可読性を死守 */
+    gap: 20px;
+    padding: 50px 0;
+  }
+
+  .services-brand-meta {
+    width: 100%;
+    gap: 20px;
+  }
+
+  .services-brand-num {
+    font-size: 40px; /* スマホ大画面でもはみ出さない美しいサイズへ自動リサイズ */
+  }
+
+  .services-brand-jp {
+    font-size: 19px;
+  }
+
+  .services-brand-desc-box {
+    width: 100%;
+    padding-top: 0;
+  }
+  
+  .services-brand-description {
+    font-size: 14px;
+    line-height: 2;
+  }
+}
+
+/* ==========================================================================
+   9. CULTURE & FAQ SECTION (CULTUREページ専用：挑戦・温度感・ミニマルFAQ確定版)
+   ========================================================================== */
+.culture-section {
+  width: 100% !important;
+  background-color: #ffffff !important;
+  padding: 140px 25px 80px 25px !important; /* 下部FAQセクションとの連続性を考慮した余白 */
+  display: block !important;
+}
+
+.culture-container {
+  max-width: 850px !important; /* サイト全体のブランド幅と完全共通化 */
+  margin: 0 auto !important;
+}
+
+/* ページタイトルブロック（中央配置の強制完全固定） */
+.culture-header-block {
+  text-align: center !important;
+  margin-bottom: 110px !important;
+  width: 100% !important;
+}
+
+.culture-sub-title {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.25em !important;
+  color: #bc9c5d !important; /* 企業ゴールド */
+  display: block !important;
+  margin-bottom: 12px !important;
+  text-align: center !important;
+}
+
+.culture-main-title {
+  font-size: 28px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.15em !important;
+  color: #111111 !important;
+  text-align: center !important;
+}
+
+/* CULTURE INTRO (「挑戦することを楽しむ。」を中央に孤立させ、視覚を支配する) */
+.culture-intro-block {
+  text-align: center !important;
+  margin-bottom: 140px !important;
+  width: 100% !important;
+}
+
+.culture-intro-highlight {
+  font-size: 38px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.2em !important;
+  color: #111111 !important;
+  line-height: 1.5 !important;
+  margin-bottom: 40px !important;
+  position: relative !important;
+  display: inline-block !important;
+  padding: 0 40px !important;
+  text-indent: 0.2em !important;
+  text-align: center !important;
+}
+
+/* メッセージの両脇に佇む、気品あるゴールドのアクセント極細縦線 */
+.culture-intro-highlight::before,
+.culture-intro-highlight::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 50% !important;
+  width: 1px !important;
+  height: 35px !important;
+  background-color: #bc9c5d !important;
+  transform: translateY(-50%) !important;
+}
+.culture-intro-highlight::before { left: 0 !important; }
+.culture-intro-highlight::after { right: 0 !important; }
+
+.culture-intro-lead {
+  font-size: 15.5px !important;
+  color: #555555 !important;
+  line-height: 2.4 !important; /* 一言一言を深く染み込ませる贅沢な行間 */
+  letter-spacing: 0.06em !important;
+  text-align: center !important;
+}
+
+/* 3項目縦並びリスト */
+.culture-list {
+  width: 100% !important;
+  display: block !important;
+}
+
+.culture-item {
+  display: flex !important;
+  flex-direction: column !important; /* あえて視線を縦に心地よく誘う縦型ステップ設計 */
+  align-items: flex-start !important;
+  padding: 60px 0 !important;
+  border-bottom: 1px solid #f7f7f7 !important;
+  width: 100% !important;
+}
+
+.culture-item:last-child {
+  border-bottom: none !important; /* 最後の項目は下線を美しく消去 */
+}
+
+/* メタ情報（巨大数字 ➔ 英語タイトルの流れる縦並び） */
+.culture-meta {
+  display: flex !important;
+  align-items: baseline !important;
+  gap: 20px !important;
+  margin-bottom: 20px !important;
+}
+
+.culture-number {
+  font-family: "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 48px !important;
+  font-weight: 200 !important; /* 洗練された極細フォント */
+  color: #bc9c5d !important; /* 企業ゴールド */
+  line-height: 1 !important;
+}
+
+.culture-en-title {
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.18em !important;
+  color: #999999 !important;
+}
+
+.culture-content-box {
+  width: 100% !important;
+  max-width: 720px !important;
+  padding-left: 5px !important; /* 巨大数字の軸と美しくツラを合せる微調整 */
+}
+
+.culture-jp-title {
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  color: #111111 !important;
+  margin-bottom: 16px !important;
+}
+
+.culture-description {
+  font-size: 15px !important;
+  color: #444444 !important;
+  line-height: 2.2 !important; /* 文字主役のゆとりある設定 */
+  letter-spacing: 0.04em !important;
+  text-align: left !important;
+}
+
+/* --------------------------------------------------------------------------
+   FAQ SECTION (CULTURE下部：空間を完全に引き継ぐアコーディオン領域)
+   -------------------------------------------------------------------------- */
+.faq-section {
+  width: 100% !important;
+  background-color: #fafafa !important; /* 微細なライトグレーで画面に知的なメリハリを付与 */
+  padding: 140px 25px !important;
+  display: block !important;
+}
+
+.faq-container {
+  max-width: 750px !important; /* 集中して読ませるためのタイトな最大幅 */
+  margin: 0 auto !important;
+}
+
+.faq-header-block {
+  text-align: center !important;
+  margin-bottom: 80px !important;
+  width: 100% !important;
+}
+
+.faq-sub-title {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.25em !important;
+  color: #bc9c5d !important;
+  display: block !important;
+  margin-bottom: 12px !important;
+}
+
+.faq-main-title {
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.15em !important;
+  color: #111111 !important;
+}
+
+/* アコーディオン全体のリスト */
+.faq-accordion {
+  width: 100% !important;
+  border-top: 1px solid #e5e5e5 !important;
+  display: block !important;
+}
+
+.faq-accordion-item {
+  width: 100% !important;
+  border-bottom: 1px solid #e5e5e5 !important;
+  display: block !important;
+}
+
+/* 質問クリックボタン（箱型UIを全排除した、純粋な「行」のデザイン） */
+.faq-question-btn {
+  width: 100% !important;
+  background: none !important;
+  border: none !important;
+  outline: none !important;
+  padding: 30px 10px !important; /* クリックしやすい広い領域 */
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  cursor: pointer !important;
+}
+
+.faq-question-text {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+  color: #222222 !important;
+  padding-right: 30px !important;
+  transition: color 0.3s ease !important;
+  text-align: left !important;
+}
+
+/* ホバー時に文字とプラスマークが一瞬でゴールドにシンクロする美しい仕掛け */
+.faq-question-btn:hover .faq-question-text {
+  color: #bc9c5d !important;
+}
+
+/* 擬似要素で創り出す、極細の「＋」開閉アイコン */
+.faq-icon {
+  position: relative !important;
+  width: 14px !important;
+  height: 14px !important;
+  flex-shrink: 0 !important;
+  display: block !important;
+}
+
+.faq-icon::before,
+.faq-icon::after {
+  content: "" !important;
+  position: absolute !important;
+  background-color: #333333 !important;
+  transition: transform 0.3s ease, background-color 0.3s ease !important;
+}
+
+/* 横線 */
+.faq-icon::before {
+  top: 6px !important;
+  left: 0 !important;
+  width: 14px !important;
+  height: 1.5px !important;
+}
+
+/* 縦線 */
+.faq-icon::after {
+  top: 0 !important;
+  left: 6px !important;
+  width: 1.5px !important;
+  height: 14px !important;
+}
+
+.faq-question-btn:hover .faq-icon::before,
+.faq-question-btn:hover .faq-icon::after {
+  background-color: #bc9c5d !important;
+}
+
+/* 開閉時に、縦線だけが綺麗に回転して消え去り、「＋」から「－」へ滑らかに変化するアニメーション */
+.faq-question-btn.is-open .faq-icon::after {
+  transform: rotate(90deg) !important;
+  opacity: 0 !important;
+}
+.faq-question-btn.is-open .faq-icon::before {
+  transform: rotate(180deg) !important;
+}
+
+/* 回答を開閉させるためのJS連動コンテナパネル */
+.faq-answer-panel {
+  max-height: 0;
+  overflow: hidden !important;
+  transition: max-height 0.4s cubic-bezier(0.25, 1, 0.5, 1) !important; /* 高級感のある加速減速イージング */
+  width: 100% !important;
+  display: block !important;
+}
+
+.faq-answer-inner {
+  padding: 0 10px 35px 10px !important; /* 閉じたときの美しさと、開いたときの余白の両立 */
+  font-size: 15px !important;
+  color: #555555 !important;
+  line-height: 2.2 !important;
+  letter-spacing: 0.03em !important;
+  text-align: left !important;
+}
+
+/* --------------------------------------------------------------------------
+   CULTURE専用：レスポンスメディアクエリ（スマホ画面での最適化）
+   ========================================================================== */
+@media (max-width: 767px) {
+  .culture-section {
+    padding: 80px 20px 40px 20px !important;
+  }
+  
+  .culture-header-block {
+    margin-bottom: 60px !important;
+  }
+
+  .culture-intro-block {
+    margin-bottom: 70px !important;
+  }
+
+  .culture-intro-highlight {
+    font-size: 24px !important; /* スマホ画面幅に合わせた美しい自動リサイズ */
+    padding: 0 25px !important;
+    margin-bottom: 25px !important;
+  }
+  
+  .culture-intro-highlight::before,
+  .culture-intro-highlight::after {
+    height: 24px !important;
+  }
+
+  .culture-intro-lead {
+    font-size: 14px !important;
+    line-height: 2 !important;
+  }
+
+  .culture-item {
+    padding: 40px 0 !important;
+  }
+
+  .culture-number {
+    font-size: 38px !important;
+  }
+
+  .culture-jp-title {
+    font-size: 18px !important;
+  }
+
+  .culture-description {
+    font-size: 14px !important;
+    line-height: 2 !important;
+  }
+
+  /* FAQスマホ調整 */
+  .faq-section {
+    padding: 80px 20px !important;
+  }
+
+  .faq-header-block {
+    margin-bottom: 40px !important;
+  }
+
+  .faq-question-btn {
+    padding: 24px 5px !important;
+  }
+
+  .faq-question-text {
+    font-size: 15px !important;
+    line-height: 1.4 !important;
+  }
+}
+
+/* ==========================================================================
+   10. CONTACT SECTION (CONTACTページ専用：ミニマルフォーム＆タイポグラフィ設計)
+   ========================================================================== */
+.contact-section {
+  width: 100% !important;
+  background-color: #ffffff !important;
+  padding: 140px 25px !important; /* 全下層ページとミリ単位で統一された美しき静寂の余白 */
+  display: block !important;
+}
+
+.contact-container {
+  max-width: 650px !important; /* フォームの入力しやすさと美しさを極めるための黄金のタイト幅 */
+  margin: 0 auto !important;
+}
+
+/* ページタイトルブロック */
+.contact-header-block {
+  text-align: center !important;
+  margin-bottom: 110px !important;
+  width: 100% !important;
+}
+
+.contact-sub-title {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.25em !important;
+  color: #bc9c5d !important; /* 企業ゴールド */
+  display: block !important;
+  margin-bottom: 12px !important;
+}
+
+.contact-main-title {
+  font-size: 28px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.15em !important;
+  color: #111111 !important;
+}
+
+/* INTRO BLOCK */
+.contact-intro-block {
+  text-align: center !important;
+  margin-bottom: 90px !important;
+}
+
+.contact-intro-highlight {
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.15em !important;
+  color: #111111 !important;
+  margin-bottom: 25px !important;
+  text-indent: 0.15em !important;
+}
+
+.contact-lead,
+.contact-intro-lead {
+  font-size: 15px !important;
+  color: #555555 !important;
+  line-height: 2.2 !important;
+  letter-spacing: 0.04em !important;
+}
+
+/* FORM LAYOUT CONTAINER */
+.contact-form {
+  width: 100% !important;
+  display: block !important;
+}
+
+/* 1入力項目ごとの外枠（大きなカード箱にせず、縦にクリーンに流す） */
+.contact-form-group {
+  margin-bottom: 45px !important; /* 項目同士の上品な間隔 */
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important; /* ラベルの下に入力欄がくる王道の洗練構成 */
+  align-items: flex-start !important;
+}
+
+/* ラベルタイトルの美学 */
+.contact-label {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: #222222 !important;
+  letter-spacing: 0.08em !important;
+  margin-bottom: 15px !important;
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+}
+
+/* 必須マークの上品なミニマルバッジ */
+.contact-required {
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.05em !important;
+  color: #ffffff !important;
+  background-color: #bc9c5d !important; /* ゴールドバッジ */
+  padding: 2px 8px !important;
+  border-radius: 1px !important;
+  line-height: 1.2 !important;
+}
+
+/* 入力欄（input / 1行）の洗練された極細線境界線デザイン */
+.contact-input {
+  width: 100% !important;
+  height: 50px !important;
+  background-color: #ffffff !important;
+  border: 1px solid #e0e0e0 !important; /* 主張しない極細のグレー枠 */
+  border-radius: 0 !important; /* 角丸を排除し、シャープな知性を演出 */
+  padding: 0 18px !important;
+  font-size: 15px !important;
+  color: #333333 !important;
+  outline: none !important;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+/* 入力欄（textarea / 複数行）の設計 */
+.contact-textarea {
+  width: 100% !important;
+  height: 180px !important; /* しっかりと書き込める高さを確保 */
+  background-color: #ffffff !important;
+  border: 1px solid #e0e0e0 !important;
+  border-radius: 0 !important;
+  padding: 16px 18px !important;
+  font-size: 15px !important;
+  color: #333333 !important;
+  outline: none !important;
+  resize: vertical !important; /* 縦方向のみユーザーが広げられる安全設計 */
+  line-height: 1.8 !important;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+/* 
+   【インタラクション】入力欄をクリック（フォーカス）した瞬間、
+   枠線がブランドゴールドへ滑らかに点灯し、極薄の光背が宿る高級演出。
+*/
+.contact-input:focus,
+.contact-textarea:focus {
+  border-color: #bc9c5d !important;
+  box-shadow: 0 0 0 3px rgba(188, 156, 93, 0.06) !important;
+}
+
+/* 入力ヒント文字（プレースホルダー）の上品なトーンダウン */
+.contact-input::placeholder,
+.contact-textarea::placeholder {
+  color: #cccccc !important;
+  font-weight: 300 !important;
+}
+
+/* 個人情報についての小さな注意書き記述 */
+.contact-privacy-policy {
+  width: 100% !important;
+  text-align: center !important;
+  margin-bottom: 50px !important;
+}
+
+.contact-privacy-policy p {
+  font-size: 12px !important; /* 小さめの文字 */
+  color: #888888 !important;
+  line-height: 1.8 !important;
+  letter-spacing: 0.03em !important;
+  display: inline-block !important;
+  max-width: 540px !important;
+}
+
+/* 送信ボタンのボックス */
+.contact-submit-box {
+  width: 100% !important;
+  text-align: center !important;
+  display: block !important;
+}
+
+/* 
+   ブランドゴールドを使った上品なアウトラインボタン。
+   ベタ塗りせず、空間に文字が溶け込む洗練された高級デザイン。
+*/
+.contact-submit-btn {
+  background-color: #ffffff !important;
+  color: #bc9c5d !important;
+  border: 1px solid #bc9c5d !important; /* ゴールド枠 */
+  border-radius: 0 !important; /* 完全な直線ソリッド */
+  width: 240px !important;
+  height: 54px !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.2em !important; /* 「送　信　す　る」のゆとり空間 */
+  text-indent: 0.2em !important;
+  cursor: pointer !important;
+  outline: none !important;
+  transition: background-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease !important;
+}
+
+/* ホバー時にゴールドが満ちて文字が白反転する優雅なアニメーション */
+.contact-submit-btn:hover {
+  background-color: #bc9c5d !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 25px rgba(188, 156, 93, 0.15) !important;
+}
+
+/* --------------------------------------------------------------------------
+   CONTACT専用：レスポンスメディアクエリ (スマホ画面への自動最適化)
+   ========================================================================== */
+@media (max-width: 767px) {
+  .contact-section {
+    padding: 80px 20px !important; /* スマホ画面の横幅に合わせて余白をリサイズ */
+  }
+  
+  .contact-header-block {
+    margin-bottom: 60px !important;
+  }
+
+  .contact-intro-block {
+    margin-bottom: 50px !important;
+  }
+
+  .contact-intro-highlight {
+    font-size: 20px !important;
+  }
+
+  .contact-lead,
+  .contact-intro-lead {
+    font-size: 14px !important;
+    line-height: 2 !important;
+  }
+
+  .contact-form-group {
+    margin-bottom: 35px !important;
+  }
+
+  .contact-label {
+    font-size: 13px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .contact-input {
+    height: 46px !important;
+    font-size: 14px !important;
+  }
+
+  .contact-textarea {
+    height: 150px !important;
+    font-size: 14px !important;
+  }
+
+  .contact-privacy-policy p {
+    font-size: 11px !important;
+    text-align: left !important; /* スマホの縦長画面では左揃えにして読みやすく調整 */
+  }
+
+  .contact-submit-btn {
+    width: 100% !important; /* スマホでは指で押しやすいよう横幅いっぱいに自動換装 */
+    height: 50px !important;
+  }
+}

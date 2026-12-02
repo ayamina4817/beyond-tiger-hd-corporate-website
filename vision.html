@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VISION | beyond Tiger HD株式会社</title>
+  <!-- HOMEと100%完全に同じ外部 style.css を共通呼び出し -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==========================================
+       1. HEADER (全ページ共通：ロゴとナビゲーション)
+       ========================================== -->
+  <header class="site-header">
+    <div class="header-container">
+      <div class="header-logo">
+        <a href="index.html">
+          <img src="images/logo.png" alt="beyond Tiger HD" class="logo-img">
+        </a>
+      </div>
+      
+      <!-- ハンバーガーメニューボタン（スマホ対応） -->
+      <button class="menu-trigger" id="js-menu-trigger" aria-label="メニューを開閉する">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- グローバルナビゲーション (VISIONをアクティブ状態に点灯) -->
+      <nav class="header-nav" id="js-header-nav">
+        <ul class="nav-list">
+          <li><a href="index.html">HOME</a></li>
+          <li><a href="vision.html" class="active">VISION</a></li>
+          <li><a href="services.html">SERVICES</a></li>
+          <li><a href="culture.html">CULTURE</a></li>
+          <li><a href="contact.html">CONTACT</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       2. MAIN CONTENT (VISION専用：文字を主役にした静寂の空間)
+       ========================================== -->
+  <main class="main-content">
+
+    <!-- VISION CONTENT SECTION -->
+    <section class="vision-section">
+      <div class="vision-container">
+        
+        <!-- ページタイトル：ミニマルキャプション -->
+        <div class="vision-header-block">
+          <span class="vision-sub-title">CORPORATE VISION</span>
+          <h1 class="vision-main-title">企業理念</h1>
+        </div>
+
+        <!-- コアブランドメッセージ：圧倒的な文字主役エリア（画像不使用） -->
+        <div class="vision-core-message">
+          <p class="vision-highlight-text">可能性を超えていけ。</p>
+        </div>
+
+        <!-- 日本語・英語の洗練されたハイブリッドテキストメッセージブロック -->
+        <div class="vision-body-block">
+          <div class="vision-message-japanese">
+            <p>私たちbeyond Tiger HDは、決められた限界や、過去の延長線上にある未来には興味がありません。</p>
+            <p>一人ひとりが胸の奥に秘めている、まだ見ぬ熱量と可能性を信じ抜き、それを圧倒的なスピードで現実へと変革していくこと。それこそが、私たちの存在意義です。</p>
+          </div>
+          
+          <div class="vision-message-english">
+            <p>Go beyond your limits, create your own future.</p>
+            <p>We believe in the unseen potential within every individual and transform it into reality.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================
+       3. FOOTER (全ページ共通：会社情報 ＆ コピーライト)
+       ========================================== -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-info">
+        <p class="footer-company">beyond Tiger HD株式会社</p>
+        <p class="footer-address">〒100-0005 東京都千代田区丸の内1丁目</p>
+        <p class="footer-tel">TEL：03-0000-0000</p>
+      </div>
+      <div class="footer-sns">
+        <a href="#" class="sns-link" aria-label="Instagram">Instagram</a>
+        <a href="#" class="sns-link" aria-label="X">X</a>
+      </div>
+      <p class="copyright">&copy; 2026 beyond Tiger HD株式会社 All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       4. JAVASCRIPT (ハンバーガーメニュー制御用)
+       ========================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const trigger = document.getElementById('js-menu-trigger');
+      const nav = document.getElementById('js-header-nav');
+      
+      trigger.addEventListener('click', function() {
+        trigger.classList.toggle('is-active');
+        nav.classList.toggle('is-active');
+      });
+    });
+  </script>
+
+</body>
+</html>
